@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121612">
+<title>WISER-RL — Robot learning from one demonstration</title><meta name="description" content="A wake–sleep learning mechanism for robot reinforcement learning from one human demonstration per task. Explore the method, real-robot recordings and LIBERO evaluations.">
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body>
+<a class="skip" href="#paper">Skip to paper</a>
+<header><div class="wrap nav"><a class="brand" href="#top"><svg width="29" height="22" viewBox="0 0 29 22" aria-hidden="true"><path d="m1 5 5 13 5-13 5 13 5-13m-4 0 5 13 6-16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg>WISER-RL</a><nav aria-label="Main navigation"><a href="#method">Method</a><a href="#robot">Real robot</a><a href="#results">Results</a></nav><a class="paperlink" href="https://arxiv.org/abs/2611.34043">Read paper</a></div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="hero-grid"><div class="hero-copy"><div class="eyebrow"><i></i> Robot reinforcement learning</div>
+<h1>WISER<span>-RL</span></h1>
+<h2>Learning from one<br> human demonstration.</h2>
+<p>A robot learns a task through guided practice, then executes it with its own diffusion policy.</p>
+<div class="actions"><a class="primary" href="#method">Explore the method</a><a class="plain" href="#robot">Watch demos</a></div></div>
+<figure class="monitor"><div class="monitor-top"><span><i></i> SO-101 / Robot view</span><span>Block stacking</span></div>
+<div class="footage"><video id="heroVideo" muted playsinline loop preload="metadata" poster="media/overview.jpg" aria-label="External camera view of the SO-101 stacking green C-shaped blocks"><source src="media/overview.mp4" type="video/mp4"></video>
+<div class="pip"><video id="wristVideo" muted playsinline loop preload="metadata" poster="media/wrist.jpg" aria-label="Corresponding wrist-camera view"><source src="media/wrist.mp4" type="video/mp4"></video><small>Wrist camera</small></div></div>
+<figcaption><span>DiT after consolidation</span><button id="motion" aria-label="Play robot footage">Play</button></figcaption></figure></div>
+<div class="hero-stats"><div><b>1</b><span>Human demo<br>per task</span></div><div><b>6</b><span>LIBERO<br>tasks</span></div><div><b>2</b><span>Real-robot<br>tasks</span></div></div></div></section>
+<section class="paper wrap" id="paper"><div class="section-tag">The paper</div><div><h2>A Wake–Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration</h2><p class="authors">Kwunhang Wong<sup>1,*</sup>, Yang Bai<sup>2,3,*</sup>, Qingyang Bao<sup>1</sup>, Liudi Yang<sup>4</sup>, Chenzhi Liu<sup>1</sup>, Jiehong Lin<sup>1</sup>, Wei Huang<sup>1</sup>, Lin Li<sup>5</sup>, Ziyuan Liu<sup>6</sup>, Yujie Yang<sup>1</sup>, Gitta Kutyniok<sup>2,3</sup>, Zhongrui Wang<sup>7,†</sup>, Xiaojuan Qi<sup>1,†</sup></p>
+<p class="aff"><sup>1</sup> The University of Hong Kong · <sup>2</sup> LMU Munich · <sup>3</sup> Munich Center for Machine Learning · <sup>4</sup> University of Freiburg · <sup>5</sup> HKUST · <sup>6</sup> Huawei Heisenberg Research Center (Munich) · <sup>7</sup> Southern University of Science and Technology</p><p class="aff">* Equal contribution &nbsp; · &nbsp; † Corresponding authors</p>
+<div class="links"><a href="https://arxiv.org/pdf/2611.34043">Paper PDF ↗</a><a href="#citation">BibTeX ↓</a></div></div></section>
+<section class="dark section" id="method"><div class="wrap"><div class="section-tag">Method</div><h2 class="display">The wake–sleep loop.</h2><p class="intro">One demonstration seeds the first GPT-assisted rollouts. Each round then alternates between collecting experience and learning from it.</p>
+<div class="switch" aria-label="Learning stage" id="stages"><button aria-pressed="true" data-stage="wake">Wake</button><button aria-pressed="false" data-stage="sleep">Sleep</button><button aria-pressed="false" data-stage="refine">Online refinement</button></div>
+<div class="stage-panel"><div id="stageText" aria-live="polite"></div><div id="stageMedia"></div></div>
+<details><summary>Full framework diagram</summary><a href="media/framework.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/framework.webp" alt="One-shot bootstrap followed by repeated wake collection and sleep consolidation, then autonomous online refinement"></a></details></div></section>
+<section class="section wrap" id="robot"><div class="section-tag">Real robot</div><h2 class="display">Two tasks on the SO-101.</h2><p class="intro">Compare the GPT controller with the consolidated diffusion policy. Each recording pairs the external camera with the robot’s wrist view.</p>
+<div class="switch" id="tasks" aria-label="Real robot task"><button aria-pressed="true" data-task="stack">Block stacking</button><button aria-pressed="false" data-task="basket">Basket placement</button></div>
+<div class="demo-grid" id="players"></div><div class="result-strip" id="realScores" aria-live="polite"></div><p class="note">Autonomous successes in 20 evaluations per task. Offline scores use the best offline checkpoint. <a href="https://arxiv.org/html/2611.34043v1#S4.T2">Paper, Table 2 ↗</a></p></section>
+<section class="section result-section" id="results"><div class="wrap"><div class="section-tag">Simulation results</div><h2 class="display">Autonomous control on LIBERO.</h2><p class="intro">After online PPO refinement, each policy succeeded on all 50 evaluation states for its task, with GPT and retrieval disabled.</p>
+<div class="scroll-table"><table><caption>Successful evaluations out of 50 per task</caption><thead><tr><th scope="col">Task</th><th scope="col">Bootstrap BC</th><th scope="col">+ GPTDAgger</th><th scope="col">+ CAER</th><th scope="col">After PPO</th></tr></thead><tbody>
+<tr><th>Goal-2</th><td>36</td><td>40</td><td>43</td><td>50</td></tr><tr><th>Goal-9</th><td>26</td><td>45</td><td>48</td><td>50</td></tr><tr><th>Spatial-5</th><td>39</td><td>45</td><td>44</td><td>50</td></tr><tr><th>Long-2</th><td>41</td><td>44</td><td>46</td><td>50</td></tr><tr><th>Long-5</th><td>39</td><td>46</td><td>46</td><td>50</td></tr><tr><th>Long-8</th><td>14</td><td>28</td><td>33</td><td>50</td></tr></tbody></table></div>
+<p class="note">The two middle columns report the best offline checkpoint for each variant. <a href="https://arxiv.org/html/2611.34043v1#S4.T1">Paper, Table 1 ↗</a></p>
+<details><summary>Success and GPT token usage by round</summary><a href="media/libero-curves.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/libero-curves.webp" alt="Six task-wise plots of autonomous success and GPT collection token usage over wake–sleep rounds"></a></details></div></section>
+<section class="section wrap" id="citation"><div class="cite-head"><h2 class="display">Citation.</h2><button class="copy" id="copy">Copy BibTeX</button></div><pre id="bib">@article{wong2026wiserrl,
+  title   = {{WISER-RL}: A Wake-Sleep Learning Mechanism for Robot
+             Reinforcement Learning from One Demonstration},
+  author  = {Wong, Kwunhang and Bai, Yang and Bao, Qingyang and
+             Yang, Liudi and Liu, Chenzhi and Lin, Jiehong and
+             Huang, Wei and Li, Lin and Liu, Ziyuan and Yang, Yujie and
+             Kutyniok, Gitta and Wang, Zhongrui and Qi, Xiaojuan},
+  journal = {arXiv preprint arXiv:2611.34043},
+  year    = {2026}
+}</pre></section></main>
+<footer><div class="wrap"><strong>WISER-RL</strong><a href="#top">Back to top ↑</a></div></footer></body></html>
