@@ -1,12 +1,10 @@
 const $ = s => document.querySelector(s);
-const hero = $('#heroVideo'), wrist = $('#wristVideo'), toggle = $('#motion');
+const hero = $('#heroVideo'), toggle = $('#motion');
 function syncLabel(){ toggle.textContent = hero.paused ? 'Play' : 'Pause'; toggle.setAttribute('aria-label',hero.paused ? 'Play robot footage' : 'Pause robot footage'); }
-async function playHero(){
-  wrist.currentTime = hero.currentTime;
-  try { await Promise.all([hero.play(),wrist.play()]); } catch { hero.pause();wrist.pause(); }
-  syncLabel();
-}
-toggle.onclick = () => { if(hero.paused) playHero(); else { hero.pause();wrist.pause();syncLabel(); } };
+function playHero(){ hero.play().catch(syncLabel); }
+hero.addEventListener('play',syncLabel);
+hero.addEventListener('pause',syncLabel);
+toggle.onclick = () => { if(hero.paused) playHero(); else hero.pause(); };
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches) playHero();
 const stages={
  wake:['When should GPT take over?','The diffusion policy samples several possible action sequences. When they disagree enough, the frozen GPT controller retrieves experience and takes over the rest of the episode.','This replay uses the same seed on both sides. At step 86, disagreement crosses the threshold and GPT takes control on the right.','<video controls playsinline preload="none" poster="media/takeover.jpg" src="media/takeover.mp4" aria-label="Matched LIBERO rollouts with and without GPT takeover at step 86"></video>'],
